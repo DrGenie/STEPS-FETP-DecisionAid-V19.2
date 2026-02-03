@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>STEPS User Guide – Field Epidemiology Training Programme (FETP) Planning</title>
+  <style>
+    :root{
+      --wb-blue:#0071BC;
+      --wb-blue-dark:#004B8D;
+      --wb-blue-soft:#E7F3FB;
+      --ink:#0B1F33;
+      --muted:#516579;
+      --border:#D7E2EC;
+      --bg:#F6F8FB;
+      --card:#FFFFFF;
+      --ok:#146B3A;
+      --warn:#B45309;
+      --bad:#B91C1C;
+      --radius:14px;
+      --shadow:0 10px 25px rgba(11,31,51,0.08);
+      --shadow-soft:0 2px 10px rgba(11,31,51,0.06);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
+    a{color:var(--wb-blue);text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{
+      background:linear-gradient(135deg,var(--wb-blue-dark),var(--wb-blue));
+      color:#fff;
+      padding:28px 18px 18px;
+      border-bottom:1px solid rgba(255,255,255,0.18);
+    }
+    header .wrap{max-width:1100px;margin:0 auto}
+    h1{margin:0 0 6px;font-size:26px;letter-spacing:0.2px}
+    header p{margin:0;color:rgba(255,255,255,0.88);max-width:920px}
+    main{max-width:1100px;margin:0 auto;padding:22px 18px 46px}
+    .grid{
+      display:grid;
+      grid-template-columns:280px 1fr;
+      gap:18px;
+      align-items:start;
+    }
+    @media (max-width: 960px){
+      .grid{grid-template-columns:1fr}
+      .toc{position:relative;top:auto}
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow-soft);
+      padding:14px 14px;
+    }
+    .toc{position:sticky;top:14px}
+    .toc h2{font-size:14px;margin:0 0 10px;color:var(--muted);letter-spacing:0.3px;text-transform:uppercase}
+    .toc ul{margin:0;padding-left:18px}
+    .toc li{margin:6px 0}
+    section{margin:0 0 18px}
+    section.card{padding:18px 18px}
+    h2{margin:0 0 10px;font-size:20px}
+    h3{margin:16px 0 8px;font-size:16px}
+    .callout{
+      background:var(--wb-blue-soft);
+      border:1px solid rgba(0,113,188,0.25);
+      border-radius:12px;
+      padding:12px 12px;
+      margin:12px 0;
+    }
+    .callout strong{color:var(--wb-blue-dark)}
+    .note{
+      border-left:4px solid var(--wb-blue);
+      padding:10px 12px;
+      background:#fff;
+      border-radius:10px;
+      border:1px solid var(--border);
+      box-shadow:var(--shadow-soft);
+      margin:12px 0;
+    }
+    .warn{border-left-color:var(--warn)}
+    .ok{border-left-color:var(--ok)}
+    .bad{border-left-color:var(--bad)}
+    .kbd{
+      font-family:var(--mono);
+      font-size:12px;
+      padding:2px 6px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      background:#fff;
+      color:var(--ink);
+      white-space:nowrap;
+    }
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      border:1px solid var(--border);
+      border-radius:12px;
+      overflow:hidden;
+      background:#fff;
+      margin:10px 0;
+    }
+    th,td{padding:10px 10px;border-bottom:1px solid var(--border);vertical-align:top;font-size:13px}
+    th{background:#F1F6FB;color:var(--ink);text-align:left}
+    tr:last-child td{border-bottom:none}
+    .mono{font-family:var(--mono)}
+    .small{font-size:13px;color:var(--muted)}
+    .steps{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:12px 12px;
+      margin:10px 0;
+    }
+    .steps p{margin:0 0 10px}
+    .steps p:last-child{margin:0}
+    .divider{height:1px;background:var(--border);margin:14px 0}
+    footer{max-width:1100px;margin:0 auto;padding:0 18px 28px;color:var(--muted);font-size:13px}
+  
+    .formula{margin:0.6rem 0;padding:0.6rem 0.8rem;border:1px solid var(--border);border-radius:12px;background:var(--wb-blue-soft);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono','Courier New',monospace;color:var(--ink);}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>STEPS – Plain‑language user guide for FETP planning</h1>
+    <p>
+      This guide explains how to use the STEPS decision aid to plan and appraise scale‑up pathways for India’s Field Epidemiology Training Programme.
+      It is written for non‑technical stakeholders. It tells you exactly what to do in each tab and how the tabs fit together.
+      Where helpful, it includes worked examples that you can follow step by step.
+    </p>
+  </div>
+</header>
+
+<main>
+  <div class="grid">
+    <aside class="card toc">
+      <h2>Contents</h2>
+      <ul>
+
+        <li><a href="#quickstart">Quick start workflow</a></li>
+        <li><a href="#tabs">What each tab does</a></li>
+        <li><a href="#costs">How costs are calculated</a></li>
+        <li><a href="#benefits">How benefits are calculated</a></li>
+        <li><a href="#metrics">How summary metrics are computed</a></li>
+        <li><a href="#scenarios">Saving scenarios and producing reports</a></li>
+        <li><a href="#validation">Validation and troubleshooting</a></li>
+      </ul>
+    </aside>
+
+    <div>
+  <section id="quickstart" class="card">
+    <h2>Quick start workflow</h2>
+    <p>
+      STEPS is designed to support structured discussions about scaling Field Epidemiology Training Programmes. The simplest way to use the tool is to define a baseline first and then build and save a small set of scenarios to compare against that baseline. Baseline and scenarios use the same calculation engine, so changes you see are driven only by the inputs you change.
+    </p>
+    <p>
+      Step 1. Open the Planner tab and set the baseline (business as usual). Use the Baseline panel to set cohorts, trainees per cohort, delivery mode, and other programme settings for each tier. Click Save baseline.
+    </p>
+    <p>
+      Step 2. Still in the Planner tab, adjust the Current configuration to represent a scale-up option. Click Apply configuration to update results, then click Save scenario to store the option for comparison.
+    </p>
+    <p>
+      Step 3. Repeat Step 2 for two to five plausible alternatives. Give each scenario a clear name that reflects what is changing (for example, blended intermediate expansion, advanced cohort increase, or hub constrained scale-up).
+    </p>
+    <p>
+      Step 4. Open the Saved scenarios tab to compare scenarios in a single table, shortlist options, and use the Word exports for reporting.
+    </p>
+    <p>
+      Step 5. Use the National simulation tab to understand cumulative graduate numbers and national impacts over time. Use the Sensitivity tab to test how results move when you change the assumed value of benefits.
+    </p>
+  </section>
+
+  <section id="tabs" class="card">
+    <h2>What each tab does</h2>
+
+    <h3>Planner</h3>
+    <p>
+      The Planner tab is where you define both the baseline and any alternative scenario. The baseline is the counterfactual. It is the status quo path that scenario results are compared against in tables and exports. The Current configuration is the scenario you are currently testing. When you click Apply configuration, STEPS recalculates costs, benefits, feasibility, and summary metrics using the current inputs.
+    </p>
+    <p>
+      Use the Tier selector to choose Frontline, Intermediate, or Advanced. For each tier you can set cohorts, trainees per cohort, cost per trainee per month, completion rate, career incentive, mentorship intensity, and delivery mode. These settings drive both direct costs and capacity requirements.
+    </p>
+    <p>
+      The baseline panel has the same fields. Save baseline when the baseline reflects business as usual.
+    </p>
+
+    <h3>Settings</h3>
+    <p>
+      The Settings tab contains parameters that apply across scenarios. These include benefit settings, discounting, and the optional opportunity cost modules. Any change here will affect all scenarios when they are recalculated. If you change Settings after saving scenarios, re-apply the scenario or refresh results to ensure exports use the updated settings.
+    </p>
+    <p>
+      The Salary-based Opportunity Cost (Additional) subsection provides monthly salary inputs for faculty, coordinators, and participants. This module is calculated in parallel to the existing opportunity cost method. Both opportunity cost components are included in total economic cost when the opportunity cost option is enabled.
+    </p>
+
+    <h3>National simulation</h3>
+    <p>
+      The National simulation tab aggregates scenario outputs over the planning horizon and presents cumulative graduates and costs and benefits at the national level. This tab is useful when you want to understand whether a pathway closes the workforce gap and what the total economic implications are over multiple years.
+    </p>
+
+    <h3>Saved scenarios</h3>
+    <p>
+      The Saved scenarios tab is the reporting and comparison hub. It contains a detailed comparison table and a Top 5 panel that ranks scenarios using transparent criteria. Use shortlist and pin to select scenarios for discussion. The Word exports generate a professional report that can be shared with stakeholders.
+    </p>
+
+    <h3>Copilot</h3>
+    <p>
+      The Copilot tab produces copy-ready prompts for policy briefs and decision notes. Prompts include scenario tables and JSON payloads so that narrative writing can remain fully consistent with STEPS results. The prompts are designed for 3 to 5 page policy briefs written in continuous prose.
+    </p>
+
+    <h3>Sensitivity</h3>
+    <p>
+      The Sensitivity tab helps you test how results change when you alter benefit assumptions. Use it to show decision makers that rankings can be robust or sensitive to the assumed public health value per graduate and per outbreak response.
+    </p>
+  </section>
+
+  <section id="costs" class="card">
+    <h2>How costs are calculated</h2>
+    <p>
+      STEPS reports both direct financial costs and broader economic costs. Direct financial costs represent actual spending on training delivery (for example stipends, teaching support, travel, materials, and operating costs). Economic costs extend direct costs by adding opportunity costs that reflect time diverted from routine duties.
+    </p>
+
+    <h3>Direct cost</h3>
+    <p>
+      Direct cost is calculated from the cost per trainee per month, the programme duration, the number of trainees per cohort, and the number of cohorts. If a tier has zero cohorts, direct cost is zero.
+    </p>
+
+    <h3>Mentor support cost</h3>
+    <p>
+      STEPS separately models mentor support costs using a base mentor support cost per cohort and a mentorship intensity multiplier. Higher intensity implies more mentor time per fellow and therefore a higher mentor cost per cohort.
+    </p>
+
+    <h3>Existing opportunity cost</h3>
+    <p>
+      The existing opportunity cost module is the original method already implemented in STEPS. It is retained without changes. It uses the tool's existing parameters and rules to estimate indirect costs. The results are clearly labelled as Existing opportunity cost in tables and exports.
+    </p>
+
+    <h3>Salary-based opportunity cost (additional)</h3>
+    <p>
+      The salary-based opportunity cost module is an additional, explicit estimate of the value of time diverted from regular duties. It is not a cash payment. It uses the monthly salary inputs in Settings and applies them to programme time for faculty, coordinators, and participants.
+    </p>
+    <p>
+      For fully in-person programmes, salary is counted for the full programme duration. For blended programmes, participants and coordinators are counted only for contact days, while faculty are counted for contact days plus half of the non-contact duration. Programme duration and contact days vary by tier and delivery mode.
+    </p>
+    <p>
+      Salary-based opportunity cost is reported by role and by tier. Total salary-based opportunity cost is added to total economic cost when the opportunity cost option is enabled.
+    </p>
+
+    <h3>Total economic cost</h3>
+    <p>
+      Total economic cost equals direct financial cost plus existing opportunity cost plus salary-based opportunity cost. If the opportunity cost option is disabled, the economic cost reported by STEPS will exclude both opportunity cost components.
+    </p>
+  </section>
+
+  <section id="benefits" class="card">
+    <h2>How benefits are calculated</h2>
+    <p>
+      STEPS estimates benefits as the public health value produced by additional trained graduates. Benefits are expressed in INR. Benefits depend on the number of graduates produced, the assumed value of a trained graduate, and the assumed value of outbreak response work. The tool also incorporates endorsement and completion rates, so benefits reflect both acceptance and successful completion.
+    </p>
+
+    <h3>Benefit inputs you can change</h3>
+    <p>
+      In the Settings tab you can change the value per outbreak response, the expected number of outbreak responses per graduate per year, and the non-outbreak value per graduate per year. These parameters define the benefit per graduate. You can also set the planning horizon and discount rate.
+    </p>
+
+    <h3>Discounting</h3>
+    <p>
+      Discounting is applied to future costs and benefits using the discount rate. This reflects that benefits and costs in later years are valued less than those occurring sooner. The National simulation tab shows cumulative totals over time to help interpret the effect of discounting.
+    </p>
+
+    <h3>What to do if you want to use a different benefit metric</h3>
+    <p>
+      If stakeholders want benefits defined in a different way, change the benefit settings in the Settings tab. For example, you can adjust the value per outbreak response to reflect local estimates of avoided morbidity and mortality costs, or adjust the non-outbreak value per graduate to reflect surveillance improvements and system strengthening. After changing benefit inputs, re-apply your scenarios so the Saved scenarios table and exports update.
+    </p>
+
+    <h3>Using sensitivity analysis</h3>
+    <p>
+      The Sensitivity tab lets you vary the benefit value to show how robust the ranking of scenarios is. This is useful when there is disagreement about the correct monetary value of public health outcomes. Export the sensitivity table as a Word document and share it with decision makers to support transparent discussion.
+    </p>
+  </section>
+
+  <section id="metrics" class="card">
+    <h2>How summary metrics are computed</h2>
+
+    <h3>Net benefit</h3>
+    <p>
+      Net benefit equals total benefits minus total economic costs over the planning horizon. A positive net benefit indicates benefits exceed costs under the current assumptions.
+    </p>
+
+    <h3>Benefit-cost ratio</h3>
+    <p>
+      The benefit-cost ratio equals total benefits divided by total economic costs. A value above 1 indicates benefits exceed costs. Because this ratio depends on the benefit assumptions, it is important to use the Sensitivity tab to test alternative benefit values.
+    </p>
+
+    <h3>Endorsement and completion</h3>
+    <p>
+      Endorsement is a behavioural summary of how likely trainees are to accept the training offer under the selected programme design. Completion is the proportion of enrolled trainees who finish the programme. Together they determine the effective number of graduates produced and therefore drive benefits.
+    </p>
+  </section>
+
+  <section id="scenarios" class="card">
+    <h2>Saving scenarios and producing reports</h2>
+    <p>
+      Use Save scenario in the Planner tab to store options for comparison. In the Saved scenarios tab you can shortlist scenarios for reporting, pin scenarios to keep them at the top, and rank scenarios using the Top 5 panel. These features do not change calculations. They only organise the scenarios you have already saved.
+    </p>
+    <p>
+      The Download scenarios (Excel) button exports the full comparison table for further analysis. The Download policy brief (Word) button exports a formatted Word document that includes key assumptions, a scenario comparison table, and plain-language interpretations. The Download Top 5 only (Word) export is a shorter report focused on the highest ranked options.
+    </p>
+    <p>
+      For the brief export mode, the Enablers and Risks fields should be written as sentences. They are inserted into the Word report as paragraphs.
+    </p>
+  </section>
+
+  <section id="validation" class="card">
+    <h2>Validation and troubleshooting</h2>
+    <p>
+      If results look incorrect, first confirm that a baseline has been saved and that the scenario has been applied after any Settings change. Baseline comparisons require a saved baseline. If you change Settings after saving scenarios, re-apply scenarios so that totals and exports use the new settings.
+    </p>
+    <p>
+      For cost validation, check that total economic cost equals direct cost plus existing opportunity cost plus salary-based opportunity cost when opportunity cost is enabled. For benefit validation, check that benefits move proportionally when you change the value per outbreak response or the value per graduate.
+    </p>
+    <p>
+      If a scenario is marked not feasible, check the mentor and hub availability inputs. Feasibility is determined by whether required mentors and required sites exceed the available inputs. If you increase available mentors or hubs, feasibility can change without changing costs or benefits.
+    </p>
+  </section>
+</div></div>
+  </div>
+</main>
+
+<footer>
+  STEPS decision aid user guide. Built for FETP planning and scale‑up discussions.  
+  If you share screenshots or exported documents, include the baseline assumptions and the scenario name so readers can interpret the results correctly.
+</footer>
+</body>
+</html>
